@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "lite-server",
+    "build": "node -e \"const fs = require('fs'); if (fs.existsSync('./build/contracts/product.json')) { const data = JSON.parse(fs.readFileSync('./build/contracts/product.json', 'utf8')); if (Array.isArray(data.abi)) { data.abi.forEach(x => { if (x.stateMutability === 'payable') x.payable = true; }); } fs.writeFileSync('./src/product.json', JSON.stringify(data, null, 2)); console.log('Build complete: product.json synced to src/ with payable flags'); }\"",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "devDependencies": {

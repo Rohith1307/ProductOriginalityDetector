@@ -1,0 +1,9 @@
+[build]
+  base = "Product_Originality_Detector"
+  publish = "src"
+  command = "npm run build"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"

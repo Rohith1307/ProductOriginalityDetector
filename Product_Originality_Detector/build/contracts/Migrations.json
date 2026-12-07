@@ -12,7 +12,8 @@
         }
       ],
       "stateMutability": "view",
-      "type": "function"
+      "type": "function",
+      "constant": true
     },
     {
       "inputs": [],
@@ -25,7 +26,8 @@
         }
       ],
       "stateMutability": "view",
-      "type": "function"
+      "type": "function",
+      "constant": true
     },
     {
       "inputs": [
@@ -1912,8 +1914,8 @@
     "5777": {
       "events": {},
       "links": {},
-      "address": "0x5e32251e6e7d1C1C5b4cFf96264c29AC7F98AB59",
-      "transactionHash": "0x08b640680720c6af0aa0117b99f47fb8c7510c598b6a4c093d1bd141cb74dabe"
+      "address": "0x2934001343751f02024591CF1974474c74DC04A3",
+      "transactionHash": "0xca272b4b82d62f5fd643b646135c869836a32f2a6f7260033d74e61c2ea1b30e"
     },
     "1668855156922": {
       "events": {},
@@ -1923,7 +1925,8 @@
     }
   },
   "schemaVersion": "3.4.16",
-  "updatedAt": "2026-05-06T09:24:24.685Z",
+  "updatedAt": "2026-12-07T17:04:00.174Z",
+  "networkType": "ethereum",
   "devdoc": {
     "kind": "dev",
     "methods": {},

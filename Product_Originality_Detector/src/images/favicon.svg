@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="favNeon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0b0f19"/>
+  <!-- Hexagon -->
+  <polygon points="32,6 56,20 56,44 32,58 8,44 8,20" 
+           fill="rgba(15, 23, 42, 0.95)" 
+           stroke="url(#favNeon)" 
+           stroke-width="2.5"/>
+  <!-- Monogram P -->
+  <path d="M 24,20 L 36,20 C 41,20 44,23 44,28 C 44,33 41,36 36,36 L 29,36 L 29,46" 
+        fill="none" 
+        stroke="url(#favNeon)" 
+        stroke-width="3.5" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+  <!-- Gold Badge -->
+  <circle cx="40" cy="44" r="7" fill="#0b0f19" stroke="#facc15" stroke-width="2"/>
+  <path d="M 37,44 L 39,46 L 43.5,41.5" 
+        fill="none" 
+        stroke="#facc15" 
+        stroke-width="2" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+</svg>

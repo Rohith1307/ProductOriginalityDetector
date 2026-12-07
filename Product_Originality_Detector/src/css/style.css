@@ -1,3 +1,5 @@
+@import url('https://fonts.cdnfonts.com/css/google-sans');
+
 :root {
   --blue: #007bff;
   --indigo: #6610f2;
@@ -25,7 +27,7 @@
   --breakpoint-md: 768px;
   --breakpoint-lg: 992px;
   --breakpoint-xl: 1200px;
-  --font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-family-sans-serif: 'Product Sans', 'Product Sans Medium', 'Google Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
 
 *,
@@ -35,23 +37,23 @@
   box-sizing: border-box; }
 
 html {
-  font-family: sans-serif;
+  font-family: 'Product Sans', 'Google Sans', sans-serif;
   line-height: 1.15;
   -webkit-text-size-adjust: 100%;
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
-
-article, aside, figcaption, figure, footer, header, hgroup, main, nav, section {
-  display: block; }
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  background-color: #080d1a;
+  scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-family: 'Product Sans', 'Product Sans Light', 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1rem;
   font-weight: 400;
-  line-height: 1.5;
-  color: #212529;
+  line-height: 1.6;
+  color: #f1f5f9;
   text-align: left;
-  background-color: #fff; }
+  background-color: #080d1a;
+  overflow-x: hidden; }
 
 [tabindex="-1"]:focus {
   outline: 0 !important; }
@@ -8693,3 +8695,508 @@ h1, h2, h3, h4, h5,
 
 .qr-actions {
   margin-top: 1rem; }
+
+
+/* ==========================================================
+   ENHANCED GLOWING UI, BOX SHADOWS, ANIMATIONS & HERO VISUAL
+   ========================================================== */
+
+/* Hero visual container & floating animation */
+.hero-visual-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 50%, rgba(30, 58, 138, 0.4) 0%, rgba(10, 19, 33, 0.85) 70%);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(56, 189, 248, 0.2);
+  padding: 1.5rem;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+}
+
+.hero-visual-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.7), 0 0 60px rgba(56, 189, 248, 0.35);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.hero-visual-img {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  animation: heroFloat 6s ease-in-out infinite, heroGlowPulse 4s ease-in-out infinite;
+  display: block;
+}
+
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(0.5deg);
+  }
+}
+
+@keyframes heroGlowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 35px rgba(56, 189, 248, 0.7));
+  }
+}
+
+/* Glass Panels with Multi-Layered Glow & Box Shadow */
+.glass-panel {
+  background: rgba(10, 20, 38, 0.85) !important;
+  border: 1px solid rgba(56, 189, 248, 0.18) !important;
+  border-radius: 20px !important;
+  padding: 2rem !important;
+  backdrop-filter: blur(14px) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(56, 189, 248, 0.1) !important;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease !important;
+  position: relative;
+}
+
+.glass-panel:hover {
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.6), 0 0 40px rgba(56, 189, 248, 0.22) !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+
+/* Feature Cards with Interactive Lift and Neon Glow */
+.feature-card {
+  background: rgba(10, 20, 36, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4) !important;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease !important;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px) scale(1.02) !important;
+  border-color: rgba(56, 189, 248, 0.5) !important;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 35px rgba(56, 189, 248, 0.3) !important;
+}
+
+.feature-card:hover .feature-icon {
+  transform: scale(1.15) rotate(5deg);
+  background: rgba(56, 189, 248, 0.25);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+  color: #fff;
+}
+
+.feature-icon {
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hero Cards */
+.hero-card {
+  background: rgba(10, 25, 48, 0.82) !important;
+  border: 1px solid rgba(56, 189, 248, 0.2) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 35px rgba(56, 189, 248, 0.15) !important;
+  transition: transform 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+.hero-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 45px rgba(56, 189, 248, 0.25) !important;
+}
+
+/* Glowing Cyber Form Controls */
+.form-control {
+  height: 52px !important;
+  background: rgba(15, 23, 42, 0.85) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(56, 189, 248, 0.25) !important;
+  border-radius: 12px !important;
+  padding: 0.75rem 1.25rem !important;
+  font-size: 15px !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.form-control:focus {
+  background: rgba(15, 23, 42, 0.98) !important;
+  border-color: #38bdf8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.45), inset 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+  outline: none !important;
+  transform: translateY(-1px);
+}
+
+/* Glowing Buttons & Hover Micro-interactions */
+.btn-theme {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%) !important;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4), 0 0 20px rgba(56, 189, 248, 0.3) !important;
+  font-weight: 600 !important;
+}
+
+.btn-theme:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(37, 99, 235, 0.5), 0 0 35px rgba(56, 189, 248, 0.5) !important;
+  color: #fff !important;
+}
+
+.btn-theme--ghost {
+  background: transparent !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.4) !important;
+  color: #38bdf8 !important;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.1) !important;
+}
+
+.btn-theme--ghost:hover {
+  background: rgba(56, 189, 248, 0.15) !important;
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.35) !important;
+  color: #fff !important;
+  transform: translateY(-3px);
+}
+
+.btn-warning.btn-register,
+.btn-register {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  padding: 0.75rem 2rem !important;
+  border-radius: 999px !important;
+  box-shadow: 0 10px 25px rgba(217, 119, 6, 0.35), 0 0 20px rgba(245, 158, 11, 0.25) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.btn-warning.btn-register:hover,
+.btn-register:hover {
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 0 15px 35px rgba(217, 119, 6, 0.5), 0 0 35px rgba(245, 158, 11, 0.45) !important;
+  color: #ffffff !important;
+}
+
+/* Modern Glowing Table Rows & Animations */
+.glass-panel .table tbody tr {
+  transition: all 0.25s ease;
+}
+
+.glass-panel .table tbody tr:hover {
+  background: rgba(56, 189, 248, 0.08) !important;
+  box-shadow: inset 4px 0 0 #38bdf8;
+  transform: translateX(4px);
+}
+
+.animate-row {
+  animation: fadeInRow 0.4s ease-out forwards;
+}
+
+@keyframes fadeInRow {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Badges & Tags */
+.badge-id {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  font-family: monospace;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.badge-brand {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(129, 140, 248, 0.15);
+  color: #a5b4fc;
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.seller-addr {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  max-width: 140px;
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.status-pill {
+  transition: all 0.3s ease;
+}
+
+.status-pill--success {
+  background: rgba(34, 197, 94, 0.15) !important;
+  border-color: rgba(34, 197, 94, 0.4) !important;
+  color: #4ade80 !important;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.25);
+}
+
+.status-pill--neutral {
+  background: rgba(148, 163, 184, 0.15) !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+  color: #cbd5e1 !important;
+}
+
+/* Glowing navigation links */
+.ftco_navbar .nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.ftco_navbar .nav-link:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+  transition: width 0.3s ease;
+}
+
+.ftco_navbar .nav-item.active .nav-link:after,
+.ftco_navbar .nav-link:hover:after {
+  width: 80%;
+}
+
+.ftco_navbar .nav-link:hover {
+  color: #38bdf8 !important;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+
+/* ==========================================================
+   STARRY CANVAS, MODERN OPERABLE FORMS & PAYMENT ESCROW UI
+   ========================================================== */
+
+/* Starry Canvas Background */
+.starry-canvas-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+}
+
+/* Background video container */
+.bg-video-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.bg-video-element {
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+}
+
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+/* Modernized Header & Logo */
+.site-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none !important;
+}
+
+.site-logo-img {
+  height: 48px;
+  width: auto;
+  filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.4));
+  transition: transform 0.3s ease;
+}
+
+.site-logo-link:hover .site-logo-img {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+/* Modern Form Group Grid Layout (Replaces Table Forms) */
+.modern-form-card {
+  background: rgba(11, 22, 42, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 20px;
+  padding: 2.25rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 35px rgba(56, 189, 248, 0.12);
+  backdrop-filter: blur(14px);
+  margin-bottom: 2.5rem;
+  transition: all 0.35s ease;
+}
+
+.modern-form-card:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 45px rgba(56, 189, 248, 0.2);
+}
+
+.input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon-wrap .form-icon {
+  position: absolute;
+  left: 1.15rem;
+  color: #38bdf8;
+  font-size: 1.05rem;
+  pointer-events: none;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.input-icon-wrap .form-control {
+  padding-left: 3rem !important;
+}
+
+.input-icon-wrap .form-control:focus + .form-icon {
+  color: #facc15;
+}
+
+.form-label-modern {
+  font-family: 'Product Sans Medium', 'Google Sans', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  margin-bottom: 0.45rem;
+  display: block;
+}
+
+/* MetaMask Fake Coins Payment Box */
+.payment-escrow-box {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(99, 102, 241, 0.12) 100%);
+  border: 1.5px dashed rgba(245, 158, 11, 0.45);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin: 1.25rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.payment-escrow-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.payment-coin-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fbbf24;
+  font-size: 1.3rem;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.35);
+  animation: pulseGoldCoin 2.5s infinite;
+}
+
+@keyframes pulseGoldCoin {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.35);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.65);
+  }
+}
+
+.payment-escrow-text strong {
+  display: block;
+  color: #fef08a;
+  font-size: 0.95rem;
+}
+
+.payment-escrow-text p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+}
+
+.payment-amount-badge {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  padding: 0.4rem 0.85rem;
+  border-radius: 10px;
+  color: #facc15;
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Gradients */
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Action Banner in Hero */
+.hero-action-panel {
+  background: rgba(15, 25, 48, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 35px rgba(56, 189, 248, 0.15);
+  backdrop-filter: blur(14px);
+}

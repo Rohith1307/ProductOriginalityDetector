@@ -24,7 +24,7 @@ App = {
 
     initContract: function() {
 
-        $.getJSON('product.json',function(data){
+        $.getJSON('product.json?v=' + new Date().getTime(),function(data){
 
             var productArtifact=data;
             App.contracts.product=TruffleContract(productArtifact);

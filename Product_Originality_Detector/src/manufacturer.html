@@ -1,24 +1,25 @@
 <!doctype html>
 <html lang="en">
   <head>
-  	<title>Product Originality Detector</title>
+  	<title>Manufacturer Hub | Product Originality Detector</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
+	<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 	<link rel="stylesheet" href="css/style.css">
-
 	</head>
 	<body>
 		<div class="page-wrapper">
 			<header class="site-header container-fluid px-md-5">
 				<div class="branding-block">
-					<a class="navbar-brand" href="index.html">Product Originality Detector <span>using Blockchain</span></a>
+					<a class="site-logo-link" href="index.html">
+						<img src="images/logo.svg" alt="Product Originality Detector" class="site-logo-img">
+					</a>
 					<p class="tagline">Orchestrate product authenticity from the very first touchpoint.</p>
 				</div>
 				<div class="header-metrics">
-					<div class="status-pill status-pill--success">Manufacturing ops: Stable</div>
-					<div class="status-pill">Pending audits: 3</div>
+					<div class="status-pill status-pill--success"><i class="fa fa-industry mr-1"></i> Manufacturing Live</div>
+					<div class="status-pill"><i class="fa fa-check mr-1"></i> Verified Audit Pass</div>
 				</div>
 			</header>
 
@@ -55,25 +56,8 @@
 							<li><span>4.1h</span>Avg. onboarding time</li>
 						</ul>
 					</div>
-					<div class="hero-card">
-						<h3>Production pipeline</h3>
-						<ul>
-							<li>
-								<strong>Mint authenticity</strong>
-								<div class="progress-bar"><span style="width: 78%"></span></div>
-								<p>Smart labels issued for current manufacturing run.</p>
-							</li>
-							<li>
-								<strong>Sync sellers</strong>
-								<div class="progress-bar"><span style="width: 64%"></span></div>
-								<p>Pending requests awaiting compliance checks.</p>
-							</li>
-							<li>
-								<strong>Dispatch lots</strong>
-								<div class="progress-bar"><span style="width: 91%"></span></div>
-								<p>Lots scheduled for seller transfer this week.</p>
-							</li>
-						</ul>
+					<div class="hero-visual-card">
+						<img src="images/hero-blockchain.svg" alt="Blockchain Manufacturing Network" class="hero-visual-img" />
 					</div>
 				</section>
 
@@ -140,5 +124,6 @@
 		<script src="js/main.js"></script>
 		<script src="js/web3.min.js"></script>
 		<script src="js/truffle-contract.js"></script>
+		<script src="js/starryCanvas.js"></script>
 	</body>
 </html>

@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="100%" height="100%">
+  <defs>
+    <!-- Background Glows -->
+    <radialGradient id="ambientGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5f8bff" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#00f2fe" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0b0f19" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="corePulse" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.8"/>
+      <stop offset="40%" stop-color="#5f8bff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#091b36" stop-opacity="0"/>
+    </radialGradient>
+    
+    <!-- Gradients -->
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f2fe"/>
+      <stop offset="100%" stop-color="#4facfe"/>
+    </linearGradient>
+    <linearGradient id="neonPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#1e40af" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="accentGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+
+    <!-- Filters -->
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="intenseGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur2"/>
+      <feGaussianBlur stdDeviation="6" result="blur1"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Ambient background glow -->
+  <circle cx="300" cy="240" r="220" fill="url(#ambientGlow)"/>
+  <circle cx="300" cy="220" r="100" fill="url(#corePulse)"/>
+
+  <!-- Holographic Orbital Rings -->
+  <g class="orbit-rings" opacity="0.6">
+    <ellipse cx="300" cy="230" rx="230" ry="85" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="6, 8" transform="rotate(-15 300 230)"/>
+    <ellipse cx="300" cy="230" rx="210" ry="75" fill="none" stroke="#818cf8" stroke-width="1" stroke-dasharray="12, 16" transform="rotate(25 300 230)"/>
+    <ellipse cx="300" cy="230" rx="160" ry="55" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4, 6" transform="rotate(-5 300 230)"/>
+  </g>
+
+  <!-- Connection Data Streams -->
+  <g stroke="url(#neonCyan)" stroke-width="1.5" stroke-dasharray="4, 4" opacity="0.75">
+    <line x1="140" y1="130" x2="260" y2="180"/>
+    <line x1="460" y1="130" x2="340" y2="190"/>
+    <line x1="120" y1="330" x2="250" y2="280"/>
+    <line x1="480" y1="320" x2="350" y2="280"/>
+    <line x1="300" y1="80" x2="300" y2="150"/>
+  </g>
+
+  <!-- Floating Blockchain Cubes -->
+  <!-- Cube 1 (Top Left) -->
+  <g transform="translate(110, 95) scale(0.85)" filter="url(#neonGlow)">
+    <!-- Top -->
+    <polygon points="30,0 60,15 30,30 0,15" fill="url(#cubeTop)" stroke="#38bdf8" stroke-width="1"/>
+    <!-- Left -->
+    <polygon points="0,15 30,30 30,65 0,50" fill="url(#cubeLeft)" stroke="#38bdf8" stroke-width="1"/>
+    <!-- Right -->
+    <polygon points="30,30 60,15 60,50 30,65" fill="url(#cubeRight)" stroke="#38bdf8" stroke-width="1"/>
+    <text x="30" y="44" fill="#a5f3fc" font-size="8" font-family="monospace" text-anchor="middle">BLOCK #1</text>
+  </g>
+
+  <!-- Cube 2 (Top Right) -->
+  <g transform="translate(430, 90) scale(0.9)" filter="url(#neonGlow)">
+    <polygon points="30,0 60,15 30,30 0,15" fill="url(#cubeTop)" stroke="#818cf8" stroke-width="1"/>
+    <polygon points="0,15 30,30 30,65 0,50" fill="url(#cubeLeft)" stroke="#818cf8" stroke-width="1"/>
+    <polygon points="30,30 60,15 60,50 30,65" fill="url(#cubeRight)" stroke="#818cf8" stroke-width="1"/>
+    <text x="30" y="44" fill="#e0e7ff" font-size="8" font-family="monospace" text-anchor="middle">QR MINT</text>
+  </g>
+
+  <!-- Cube 3 (Bottom Left) -->
+  <g transform="translate(90, 290) scale(0.95)" filter="url(#neonGlow)">
+    <polygon points="30,0 60,15 30,30 0,15" fill="url(#cubeTop)" stroke="#38bdf8" stroke-width="1"/>
+    <polygon points="0,15 30,30 30,65 0,50" fill="url(#cubeLeft)" stroke="#38bdf8" stroke-width="1"/>
+    <polygon points="30,30 60,15 60,50 30,65" fill="url(#cubeRight)" stroke="#38bdf8" stroke-width="1"/>
+    <text x="30" y="44" fill="#38bdf8" font-size="7" font-family="monospace" text-anchor="middle">VERIFIED</text>
+  </g>
+
+  <!-- Cube 4 (Bottom Right) -->
+  <g transform="translate(440, 280) scale(0.85)" filter="url(#neonGlow)">
+    <polygon points="30,0 60,15 30,30 0,15" fill="url(#cubeTop)" stroke="#a855f7" stroke-width="1"/>
+    <polygon points="0,15 30,30 30,65 0,50" fill="url(#cubeLeft)" stroke="#a855f7" stroke-width="1"/>
+    <polygon points="30,30 60,15 60,50 30,65" fill="url(#cubeRight)" stroke="#a855f7" stroke-width="1"/>
+    <text x="30" y="44" fill="#f3e8ff" font-size="8" font-family="monospace" text-anchor="middle">IMMUTABLE</text>
+  </g>
+
+  <!-- Central Holographic Shield -->
+  <g transform="translate(300, 225)" filter="url(#intenseGlow)">
+    <!-- Outer Shield Frame -->
+    <path d="M 0,-115 L 75,-70 C 75,30 40,90 0,118 C -40,90 -75,30 -75,-70 Z" 
+          fill="rgba(10, 25, 48, 0.75)" 
+          stroke="url(#neonCyan)" 
+          stroke-width="3"/>
+    
+    <!-- Inner Shield Inset -->
+    <path d="M 0,-98 L 60,-60 C 60,20 32,72 0,98 C -32,72 -60,20 -60,-60 Z" 
+          fill="url(#shieldGrad)" 
+          fill-opacity="0.35"
+          stroke="#38bdf8" 
+          stroke-width="1.5"
+          stroke-dasharray="6, 3"/>
+
+    <!-- Central Ethereum Facet Hologram -->
+    <g transform="translate(0, -5) scale(0.9)">
+      <!-- Top pyramid -->
+      <polygon points="0,-48 34,2 0,-10" fill="#38bdf8" fill-opacity="0.95"/>
+      <polygon points="0,-48 -34,2 0,-10" fill="#0284c7" fill-opacity="0.85"/>
+      <polygon points="0,-10 34,2 0,22" fill="#7dd3fc" fill-opacity="0.9"/>
+      <polygon points="0,-10 -34,2 0,22" fill="#38bdf8" fill-opacity="0.75"/>
+      
+      <!-- Bottom inverted pyramid -->
+      <polygon points="0,28 34,7 0,54" fill="#0284c7" fill-opacity="0.9"/>
+      <polygon points="0,28 -34,7 0,54" fill="#0369a1" fill-opacity="0.8"/>
+    </g>
+
+    <!-- Glowing Checkmark / Authenticity Stamp -->
+    <circle cx="0" cy="50" r="22" fill="#0b0f19" stroke="url(#accentGold)" stroke-width="2.5"/>
+    <path d="M -8,50 L -2,56 L 8,44" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Floating Floating Data Tags with Glowing Badges -->
+  <!-- Tag 1: Smart Contract -->
+  <g transform="translate(180, 50)" filter="url(#neonGlow)">
+    <rect x="0" y="0" width="135" height="32" rx="16" fill="rgba(15, 23, 42, 0.88)" stroke="#38bdf8" stroke-width="1.2"/>
+    <circle cx="16" cy="16" r="4.5" fill="#22c55e"/>
+    <text x="28" y="20" fill="#f1f5f9" font-size="11" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="600">Smart Contract</text>
+  </g>
+
+  <!-- Tag 2: SHA-256 Hash -->
+  <g transform="translate(340, 360)" filter="url(#neonGlow)">
+    <rect x="0" y="0" width="155" height="34" rx="17" fill="rgba(15, 23, 42, 0.88)" stroke="#818cf8" stroke-width="1.2"/>
+    <circle cx="17" cy="17" r="4.5" fill="#38bdf8"/>
+    <text x="30" y="21" fill="#e0e7ff" font-size="11" font-family="monospace">SHA256 • Verified</text>
+  </g>
+
+  <!-- Tag 3: 100% Genuine -->
+  <g transform="translate(60, 200)" filter="url(#neonGlow)">
+    <rect x="0" y="0" width="130" height="32" rx="16" fill="rgba(15, 23, 42, 0.88)" stroke="#facc15" stroke-width="1.2"/>
+    <text x="16" y="20" fill="#facc15" font-size="13">★</text>
+    <text x="32" y="20" fill="#fef08a" font-size="11" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="600">100% Genuine</text>
+  </g>
+
+  <!-- Tag 4: Real-time Audit -->
+  <g transform="translate(420, 200)" filter="url(#neonGlow)">
+    <rect x="0" y="0" width="140" height="32" rx="16" fill="rgba(15, 23, 42, 0.88)" stroke="#22d3ee" stroke-width="1.2"/>
+    <circle cx="16" cy="16" r="4" fill="#38bdf8"/>
+    <text x="28" y="20" fill="#cffafe" font-size="11" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="600">Real-time Audit</text>
+  </g>
+
+  <!-- Sparkle & Particle Accents -->
+  <g fill="#38bdf8" opacity="0.8">
+    <circle cx="210" cy="140" r="2"/>
+    <circle cx="390" cy="130" r="2.5"/>
+    <circle cx="270" cy="360" r="2"/>
+    <circle cx="380" cy="300" r="1.5"/>
+    <circle cx="170" cy="270" r="2.5"/>
+    <circle cx="490" cy="170" r="2"/>
+  </g>
+</svg>

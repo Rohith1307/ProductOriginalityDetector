@@ -1,24 +1,25 @@
 <!doctype html>
 <html lang="en">
   <head>
-  	<title>Product Originality Detector</title>
+  	<title>Purchase History | Product Originality Detector</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
+	<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 	<link rel="stylesheet" href="css/style.css">
-
 	</head>
 	<body>
 		<div class="page-wrapper">
 			<header class="site-header container-fluid px-md-5">
 				<div class="branding-block">
-					<a class="navbar-brand" href="index.html">Product Originality Detector <span>using Blockchain</span></a>
-					<p class="tagline">See everything a consumer has verified in one secure timeline.</p>
+					<a class="site-logo-link" href="index.html">
+						<img src="images/logo.svg" alt="Product Originality Detector" class="site-logo-img">
+					</a>
+					<p class="tagline">Audit consumer ownership and verify authentic retail acquisition records.</p>
 				</div>
 				<div class="header-metrics">
-					<div class="status-pill status-pill--success">History synced</div>
-					<div class="status-pill">Recent lookups: 64</div>
+					<div class="status-pill status-pill--success"><i class="fa fa-history mr-1"></i> Ledger History Active</div>
+					<div class="status-pill"><i class="fa fa-wallet mr-1"></i> <span id="add">Connected via MetaMask</span></div>
 				</div>
 			</header>
 
@@ -30,114 +31,93 @@
 		      <div class="collapse navbar-collapse" id="ftco-nav">
 		        <ul class="navbar-nav m-auto">
 		        	<li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
-			      	<li class="nav-item"><a href="manufacturer.html" class="nav-link">Manufacturer</a></li>
-		        	<li class="nav-item"><a href="seller.html" class="nav-link">Seller</a></li>
-		          	<li class="nav-item"><a href="consumer.html" class="nav-link">Consumer</a></li>
+		        	<li class="nav-item"><a href="consumer.html" class="nav-link">Consumer Home</a></li>
+		          	<li class="nav-item active"><a href="consumerPurchaseHistory.html" class="nav-link">Consumer Purchase History</a></li>
+		          	<li class="nav-item"><a href="verifyProducts.html" class="nav-link">Verify Products</a></li>
 		        </ul>
 		      </div>
 		    </div>
 		  </nav>
 
 			<main class="main-content">
+				<!-- HERO SECTION -->
 				<section class="hero container-fluid px-md-5">
 					<div class="hero-content">
-						<p class="eyebrow">Consumer purchase history</p>
-						<h1>Audit every purchase a consumer has verified on-chain.</h1>
-						<p class="lead">Look up a consumer code to inspect which SKUs they’ve scanned, who sold them, and the manufacturer of record.</p>
+						<p class="eyebrow"><i class="fa fa-history mr-1"></i> Consumer Provenance</p>
+						<h1>Track Every Authenticated Purchase Tied to Your Code.</h1>
+						<p class="lead">View immutable digital ownership receipts, originating manufacturers, and authorized sellers recorded on-chain.</p>
 						<div class="hero-actions">
-							<a href="verifyProducts.html" class="btn-theme">Guide consumer verification</a>
-							<a href="seller.html" class="btn-theme btn-theme--ghost">Contact seller</a>
+							<a href="verifyProducts.html" class="btn-theme"><i class="fa fa-shield mr-2"></i>Verify a Product</a>
+							<a href="consumer.html" class="btn-theme btn-theme--ghost"><i class="fa fa-user mr-2"></i>Consumer Portal</a>
 						</div>
-						<ul class="hero-metrics">
-							<li><span>842</span>Consumers tracked</li>
-							<li><span>3.4</span>Avg. products per user</li>
-							<li><span>12</span>Active investigations</li>
-						</ul>
 					</div>
-					<div class="hero-card">
-						<h3>Trust indicators</h3>
-						<ul>
-							<li>
-								<strong>Verified sellers</strong>
-								<p>How many sellers this consumer typically buys from.</p>
-							</li>
-							<li>
-								<strong>Warranty coverage</strong>
-								<p>Check if recall notices exist for prior purchases.</p>
-							</li>
-							<li>
-								<strong>Alert history</strong>
-								<p>See when buyers marked items suspicious.</p>
-							</li>
-						</ul>
+					<div class="hero-visual-card">
+						<img src="images/hero-blockchain.svg" alt="Blockchain Consumer History" class="hero-visual-img" />
 					</div>
 				</section>
 
-				<section class="feature-grid container-fluid px-md-5">
-					<div class="feature-card">
-						<span class="feature-icon fa fa-qrcode"></span>
-						<h3>Verify items</h3>
-						<p>Help the consumer rescan questionable products.</p>
-						<a href="verifyProducts.html">Open verifier</a>
-					</div>
-					<div class="feature-card">
-						<span class="feature-icon fa fa-shopping-cart"></span>
-						<h3>Seller directory</h3>
-						<p>Find which seller handled a consumer purchase.</p>
-						<a href="queryProducts.html">View inventory</a>
-					</div>
-					<div class="feature-card">
-						<span class="feature-icon fa fa-envelope-open"></span>
-						<h3>Notify manufacturer</h3>
-						<p>Share purchase history snapshots with producers.</p>
-						<a href="manufacturer.html">Go to hub</a>
-					</div>
-					<div class="feature-card">
-						<span class="feature-icon fa fa-life-ring"></span>
-						<h3>Support case</h3>
-						<p>Log a ticket if a consumer flags a fake.</p>
-						<a href="seller.html">Raise issue</a>
-					</div>
-				</section>
+				<!-- PROMINENT SEARCH & RESULTS ACTION SECTION -->
+				<section class="container-fluid px-md-5">
+					<div class="row g-4">
+						<!-- SEARCH FILTER CARD -->
+						<div class="col-lg-4 mb-4 d-flex flex-column">
+							<div class="glass-panel flex-fill">
+								<h2 class="panel-title"><i class="fa fa-user-secret text-info mr-2"></i>Query Your Purchases</h2>
+								<p class="panel-subtitle">Enter your Consumer Identification Code to retrieve on-chain records.</p>
+								
+								<form class="mt-3">
+									<div class="mb-3">
+										<label class="form-label-modern" for="consumerCode">Consumer Code</label>
+										<div class="input-icon-wrap">
+											<i class="fa fa-user-circle form-icon"></i>
+											<input type="text" class="form-control" id="consumerCode" placeholder="e.g. CON-7701" name="consumerCode" required />
+										</div>
+									</div>
+									<button type="submit" class="btn btn-warning btn-register w-100 py-3" id="register">
+										<i class="fa fa-search mr-2"></i>Retrieve Purchase History
+									</button>
+								</form>
+							</div>
+						</div>
 
-				<section class="form-panel container-fluid px-md-5">
-					<div class="glass-panel">
-						<h2 class="panel-title">Lookup consumer history</h2>
-						<p class="panel-subtitle">Enter the consumer code printed on purchase receipts.</p>
-						<div class="form-table">
-							<table>
-								<tr>
-									<td><label for="consumerCode">Consumer Code</label></td>
-									<td><input type="text" class="form-control" id="consumerCode" placeholder="Enter Consumer Code" name="consumerCode"></td>
-								</tr>
-							</table>
+						<!-- TABLE RESULTS CARD -->
+						<div class="col-lg-8 mb-4 d-flex flex-column">
+							<div class="glass-panel flex-fill">
+								<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+									<div>
+										<h2 class="panel-title"><i class="fa fa-shopping-basket text-warning mr-2"></i>Purchase Log</h2>
+										<p class="panel-subtitle">Verified product transfers recorded with cryptographic provenance.</p>
+									</div>
+									<span class="status-pill status-pill--success"><i class="fa fa-lock mr-1"></i> Tamper-Proof</span>
+								</div>
+
+								<div class="table-responsive mt-3">
+									<table class="table">
+										<thead>
+											<tr>
+												<th>Product Serial Number</th>
+												<th>Seller Code</th>
+												<th>Manufacturer Code</th>
+											</tr>
+										</thead>
+										<tbody id="logdata">
+											<tr>
+												<td colspan="3" class="text-center py-4 text-muted">
+													<i class="fa fa-search fa-2x mb-2 d-block text-info"></i>
+													Enter your Consumer Code above to load your verified purchase ledger.
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
 						</div>
-						<div class="form-actions text-center">
-							<button type="submit" class="btn btn-warning btn-register" id="register">Get Products</button>
-						</div>
-					</div>
-					<div class="glass-panel">
-						<h2 class="panel-title">Products purchased</h2>
-						<p class="panel-subtitle">Each entry links the product SN, seller, and manufacturer.</p>
-						<div class="table-responsive">
-							<table class="table">
-								<thead>
-									<tr>
-										<th>Product SN</th>
-										<th>Seller Code</th>
-										<th>Manufacturer Code</th>
-									</tr>
-								</thead>
-								<tbody id="logdata"></tbody>
-							</table>
-						</div>
-						<p class="text-center">Your address is <b id="add"></b></p>
 					</div>
 				</section>
 			</main>
 
 			<footer class="site-footer">
-				<p> Product Originality Detector — Consumer history console.</p>
+				<p>Product Originality Detector — Consumer Provenance & Receipt Vault.</p>
 			</footer>
 		</div>
 
@@ -148,5 +128,6 @@
 		<script src="js/web3.min.js"></script>
 		<script src="js/truffle-contract.js"></script>
 		<script src="js/consumerPurchaseHistory.js"></script>
+		<script src="js/starryCanvas.js"></script>
 	</body>
 </html>

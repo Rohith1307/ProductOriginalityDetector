@@ -1,24 +1,25 @@
 <!doctype html>
 <html lang="en">
   <head>
-  	<title>Product Originality Detector</title>
+  	<title>Sell to Seller | Product Originality Detector</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
+	<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 	<link rel="stylesheet" href="css/style.css">
-
 	</head>
 	<body>
 		<div class="page-wrapper">
 			<header class="site-header container-fluid px-md-5">
 				<div class="branding-block">
-					<a class="navbar-brand" href="index.html">Product Originality Detector <span>using Blockchain</span></a>
-					<p class="tagline">Transfer authenticated goods to sellers with complete traceability.</p>
+					<a class="site-logo-link" href="index.html">
+						<img src="images/logo.svg" alt="Product Originality Detector" class="site-logo-img">
+					</a>
+					<p class="tagline">Transfer verified batches to authorized sellers with cryptographic escrow verification.</p>
 				</div>
 				<div class="header-metrics">
-					<div class="status-pill status-pill--success">Transfer window active</div>
-					<div class="status-pill">Scheduled dispatches: 7</div>
+					<div class="status-pill status-pill--success"><i class="fa fa-shield mr-1"></i> Smart Contract Live</div>
+					<div class="status-pill"><i class="fa fa-wallet mr-1"></i> <span id="add">Connected via MetaMask</span></div>
 				</div>
 			</header>
 
@@ -30,110 +31,128 @@
 		      <div class="collapse navbar-collapse" id="ftco-nav">
 		        <ul class="navbar-nav m-auto">
 		        	<li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
-			      	<li class="nav-item"><a href="manufacturer.html" class="nav-link">Manufacturer</a></li>
-		        	<li class="nav-item"><a href="seller.html" class="nav-link">Seller</a></li>
-		          	<li class="nav-item"><a href="consumer.html" class="nav-link">Consumer</a></li>
+		        	<li class="nav-item"><a href="addProduct.html" class="nav-link">Add Product</a></li>
+					<li class="nav-item"><a href="addSeller.html" class="nav-link">Add Seller</a></li>
+		          	<li class="nav-item active"><a href="sellProductManufacturer.html" class="nav-link">Sell Product To Seller</a></li>
+				  	<li class="nav-item"><a href="querySeller.html" class="nav-link">Query Seller</a></li>
 		        </ul>
 		      </div>
 		    </div>
 		  </nav>
 
 			<main class="main-content">
+				<!-- HERO SECTION -->
 				<section class="hero container-fluid px-md-5">
 					<div class="hero-content">
-						<p class="eyebrow">Manufacturer → Seller transfer</p>
-						<h1>Assign secure products to verified sellers in seconds.</h1>
-						<p class="lead">Scan the product QR, capture seller codes, and record the transfer on-chain for transparent custody.</p>
+						<p class="eyebrow"><i class="fa fa-exchange mr-1"></i> Manufacturer to Seller Dispatch</p>
+						<h1>Transfer Authenticated Inventory with On-Chain Settlement.</h1>
+						<p class="lead">Lock verified batches onto the seller roster. Seller pays wholesale value in MetaMask test coins upon transaction confirmation.</p>
 						<div class="hero-actions">
-							<a href="addProduct.html" class="btn-theme">Mint more products</a>
-							<a href="querySeller.html" class="btn-theme btn-theme--ghost">Review seller roster</a>
+							<a href="#transfer-panel" class="btn-theme"><i class="fa fa-paper-plane mr-2"></i>Start Transfer</a>
+							<a href="querySeller.html" class="btn-theme btn-theme--ghost"><i class="fa fa-users mr-2"></i>View Seller Network</a>
 						</div>
-						<ul class="hero-metrics">
-							<li><span>214</span>Transfers this week</li>
-							<li><span>98%</span>On-time deliveries</li>
-							<li><span>4</span>Pending approvals</li>
-						</ul>
 					</div>
-					<div class="hero-card">
-						<h3>Dispatch health</h3>
-						<ul>
-							<li>
-								<strong>Scan compliance</strong>
-								<div class="progress-bar"><span style="width: 83%"></span></div>
-								<p>Units scanned prior to shipment.</p>
-							</li>
-							<li>
-								<strong>Route readiness</strong>
-								<div class="progress-bar"><span style="width: 72%"></span></div>
-								<p>Seller confirmations received.</p>
-							</li>
-							<li>
-								<strong>Exception handling</strong>
-								<div class="progress-bar"><span style="width: 48%"></span></div>
-								<p>Cases under review.</p>
-							</li>
-						</ul>
+					<div class="hero-visual-card">
+						<img src="images/hero-blockchain.svg" alt="Blockchain Transfer Network" class="hero-visual-img" />
 					</div>
 				</section>
 
-				<section class="feature-grid container-fluid px-md-5">
-					<div class="feature-card">
-						<span class="feature-icon fa fa-plus-square"></span>
-						<h3>Add products</h3>
-						<p>Register batches and mint QR codes before dispatching.</p>
-						<a href="addProduct.html">Create entries</a>
-					</div>
-					<div class="feature-card">
-						<span class="feature-icon fa fa-users"></span>
-						<h3>Manage sellers</h3>
-						<p>Ensure seller details are complete and compliant.</p>
-						<a href="addSeller.html">Onboard seller</a>
-					</div>
-					<div class="feature-card">
-						<span class="feature-icon fa fa-search"></span>
-						<h3>Audit transfers</h3>
-						<p>Query completed transfers for reconciliation.</p>
-						<a href="querySeller.html">View history</a>
-					</div>
-					<div class="feature-card">
-						<span class="feature-icon fa fa-exclamation-circle"></span>
-						<h3>Resolve issues</h3>
-						<p>Track exception tickets and reassign shipments.</p>
-						<a href="seller.html">Open alerts</a>
-					</div>
-				</section>
+				<!-- PROMINENT MODERNIZED OPERABLE ACTION SECTION -->
+				<section id="transfer-panel" class="container-fluid px-md-5">
+					<div class="row g-4">
+						<!-- SCANNER CARD -->
+						<div class="col-lg-5 mb-4 d-flex flex-column">
+							<div class="glass-panel flex-fill">
+								<div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+									<h2 class="panel-title mb-0"><i class="fa fa-qrcode text-info mr-2"></i>Product QR Code</h2>
+									<div class="scanner-toggle-btns d-flex gap-1">
+										<button type="button" class="btn btn-sm btn-theme active" id="btn-mode-file">
+											<i class="fa fa-upload mr-1"></i> Upload File
+										</button>
+										<button type="button" class="btn btn-sm btn-theme--ghost" id="btn-mode-camera">
+											<i class="fa fa-camera mr-1"></i> Live Camera
+										</button>
+									</div>
+								</div>
+								<p class="panel-subtitle">Upload the downloaded QR image file or scan with your webcam.</p>
 
-				<section class="form-panel container-fluid px-md-5">
-					<div class="glass-panel">
-						<h2 class="panel-title">Scan product QR</h2>
-						<p class="panel-subtitle">Use the scanner to auto-fill the product serial number before transfer.</p>
-						<div class="qr-wrapper text-center">
-							<div id="qr-reader" style="width:300px"></div>
-							<div id="qr-reader-results"></div>
+								<!-- FILE UPLOAD DROPZONE -->
+								<div id="file-scan-section" class="text-center my-auto py-3">
+									<div class="qr-dropzone p-4" onclick="document.getElementById('qr-input-file').click()" style="cursor: pointer; border: 2px dashed rgba(56, 189, 248, 0.45); border-radius: 16px; background: rgba(15, 23, 42, 0.6); transition: all 0.3s ease;">
+										<i class="fa fa-cloud-upload fa-3x text-info mb-2 d-block"></i>
+										<h6 class="text-white mb-1">Click to Browse or Drop QR Image File</h6>
+										<p class="text-muted small mb-0">Select <code>Product_*_QRCode.png</code> from your downloads</p>
+										<input type="file" id="qr-input-file" accept="image/*" class="d-none" />
+									</div>
+								</div>
+
+								<!-- CAMERA SCAN SECTION -->
+								<div id="camera-scan-section" style="display: none;" class="text-center my-auto py-2">
+									<div id="qr-reader" style="width:100%; max-width:320px; margin: 0 auto; border-radius:12px; overflow:hidden;"></div>
+								</div>
+
+								<div id="qr-scan-results" class="text-center mt-2"></div>
+							</div>
 						</div>
-					</div>
-					<div class="glass-panel">
-						<h2 class="panel-title">Transfer details</h2>
-						<p class="panel-subtitle">Confirm the target seller code and complete the transfer.</p>
-						<div class="form-table">
-							<table>
-								<tr>
-									<td><label for="productSN">Product SN</label></td>
-									<td><input disabled class="form-control" id="productSN" name="productSN" type="text" /></td>
-									<td><label for="sellerCode">Seller Code</label></td>
-									<td><input class="form-control" id="sellerCode" name="sellerCode" type="text" /></td>
-								</tr>
-							</table>
-						</div>
-						<div class="form-actions text-center">
-							<button type="submit" class="btn btn-warning btn-register" id="register">Sell to Seller</button>
+
+						<!-- TRANSFER & PAYMENT FORM CARD -->
+						<div class="col-lg-7 mb-4 d-flex flex-column">
+							<div class="glass-panel flex-fill">
+								<h2 class="panel-title"><i class="fa fa-cubes text-warning mr-2"></i>Transfer & Payment Settlement</h2>
+								<p class="panel-subtitle">Assign lot to authorized distributor and verify MetaMask fake coin payment.</p>
+								
+								<form class="mt-3">
+									<div class="row">
+										<div class="col-md-6 mb-3">
+											<label class="form-label-modern" for="productSN">Product Serial Number (SN)</label>
+											<div class="input-icon-wrap">
+												<i class="fa fa-barcode form-icon"></i>
+												<input class="form-control" id="productSN" name="productSN" type="text" placeholder="e.g. SN-892147 or scan QR" required />
+											</div>
+										</div>
+										<div class="col-md-6 mb-3">
+											<label class="form-label-modern" for="sellerCode">Authorized Seller Code</label>
+											<div class="input-icon-wrap">
+												<i class="fa fa-id-badge form-icon"></i>
+												<input class="form-control" id="sellerCode" name="sellerCode" type="text" placeholder="e.g. SEL-001" required />
+											</div>
+										</div>
+									</div>
+
+									<!-- METAMASK FAKE COIN ESCROW BOX -->
+									<div class="payment-escrow-box">
+										<div class="payment-escrow-info">
+											<div class="payment-coin-icon">
+												<i class="fa fa-ethereum"></i>
+											</div>
+											<div class="payment-escrow-text">
+												<strong>MetaMask Test Coin Payment Verification</strong>
+												<p>Wholesale transfer cost paid from buyer wallet upon contract execution.</p>
+											</div>
+										</div>
+										<div class="d-flex align-items-center gap-2">
+											<div class="input-icon-wrap" style="max-width: 130px;">
+												<i class="fa fa-tag form-icon" style="font-size: 0.9rem;"></i>
+												<input class="form-control text-right pr-2" id="paymentETH" type="number" step="0.001" value="0.05" style="height: 42px !important; font-weight: 700; color: #facc15 !important;" />
+											</div>
+											<span class="badge badge-warning p-2">ETH</span>
+										</div>
+									</div>
+
+									<div class="form-actions text-center mt-4">
+										<button type="submit" class="btn btn-warning btn-register w-100 py-3" id="register">
+											<i class="fa fa-check-circle mr-2"></i>Execute Transfer & Sign Payment
+										</button>
+									</div>
+								</form>
+							</div>
 						</div>
 					</div>
 				</section>
 			</main>
 
 			<footer class="site-footer">
-				<p> Product Originality Detector — Manufacturer transfers workspace.</p>
+				<p>Product Originality Detector — Decentralized Manufacturer Transfer Hub.</p>
 			</footer>
 		</div>
 
@@ -144,42 +163,16 @@
 		<script src="js/web3.min.js"></script>
 		<script src="js/truffle-contract.js"></script>
 		<script src="js/sellProductManufacturer.js"></script>
+		<script src="js/starryCanvas.js"></script>
 		<script src="https://unpkg.com/html5-qrcode"></script>
+		<script src="js/qrScannerHelper.js"></script>
 		<script>
-	var decodedText = "Enter Product SN";
-     function docReady(fn) {
-        // see if DOM is already available
-        if (document.readyState === "complete"
-           || document.readyState === "interactive") {
-	        // call on next available tick
-           setTimeout(fn, 1);
-        } else {
-            document.addEventListener("DOMContentLoaded", fn);
-        }
-    } 
-
-    docReady(function () {
-        var resultContainer = document.getElementById('qr-reader-results');
-        var lastResult, countResults = 0;
-        function onScanSuccess(decodedText, decodedResult) {
-            if (decodedText !== lastResult) {
-                ++countResults;
-                lastResult = decodedText;
-                // Handle on success condition with the decoded message.
-                var audio = new Audio('beep.wav');
-                audio.play();
-                // console.log(`Scan result ${decodedText}`, decodedResult);
-                document.getElementById('qr-reader-results').innerHTML=decodedText;
-				document.getElementById("productSN").value = decodedText;
-				//App.init(decodedText);
-                
-            }
-        }
-
-        var html5QrcodeScanner = new Html5QrcodeScanner(
-            "qr-reader", { fps: 10, qrbox: 250 });
-        html5QrcodeScanner.render(onScanSuccess);
-    });
-  </script>
-  </body>
+		document.addEventListener("DOMContentLoaded", function() {
+			initDualModeQRScanner({
+				targetInputId: "productSN",
+				resultContainerId: "qr-scan-results"
+			});
+		});
+		</script>
+	</body>
 </html>

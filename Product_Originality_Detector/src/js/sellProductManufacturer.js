@@ -1,5 +1,4 @@
 App = {
-
     web3Provider: null,
     contracts: {},
 
@@ -7,11 +6,18 @@ App = {
         return await App.initWeb3();
     },
 
-    initWeb3: function() {
-        if(window.web3) {
-            App.web3Provider=window.web3.currentProvider;
+    initWeb3: async function() {
+        if(window.ethereum) {
+            App.web3Provider = window.ethereum;
+            try {
+                await window.ethereum.request({ method: 'eth_requestAccounts' });
+            } catch (error) {
+                console.error('User denied account access', error);
+            }
+        } else if(window.web3) {
+            App.web3Provider = window.web3.currentProvider;
         } else {
-            App.web3Provider=new Web3.proviers.HttpProvider('http://localhost:7545');
+            App.web3Provider = new Web3.providers.HttpProvider('http://localhost:7545');
         }
 
         web3 = new Web3(App.web3Provider);
@@ -19,60 +25,95 @@ App = {
     },
 
     initContract: function() {
-
-        $.getJSON('product.json',function(data){
-
-            var productArtifact=data;
-            App.contracts.product=TruffleContract(productArtifact);
+        $.getJSON('product.json?v=' + new Date().getTime(), function(data) {
+            if (data && Array.isArray(data.abi)) {
+                data.abi.forEach(function(item) {
+                    if (item.stateMutability === 'payable') {
+                        item.payable = true;
+                    }
+                });
+            }
+            var productArtifact = data;
+            App.contracts.product = TruffleContract(productArtifact);
             App.contracts.product.setProvider(App.web3Provider);
+
+            web3.eth.getAccounts(function(error, accounts) {
+                if (!error && accounts && accounts[0] && document.getElementById('add')) {
+                    document.getElementById('add').innerHTML = accounts[0];
+                }
+            });
         });
 
         return App.bindEvents();
     },
 
     bindEvents: function() {
-
-        $(document).on('click','.btn-register',App.registerProduct);
+        $(document).on('click', '.btn-register', App.registerProduct);
     },
 
     registerProduct: function(event) {
         event.preventDefault();
 
-        var productInstance;
+        var productSN = document.getElementById('productSN').value.trim();
+        var sellerCode = document.getElementById('sellerCode').value.trim();
+        var paymentETHInput = document.getElementById('paymentETH');
+        var paymentETH = paymentETHInput ? paymentETHInput.value.trim() : '0.05';
 
-        var productSN = document.getElementById('productSN').value;
-        var sellerCode = document.getElementById('sellerCode').value;
- 
-        //window.ethereum.enable();
-        web3.eth.getAccounts(function(error,accounts){
+        if (!productSN || !sellerCode) {
+            alert('Please fill in both Product Serial Number and Seller Code.');
+            return;
+        }
 
-            if(error) {
-                console.log(error);
+        var btn = document.querySelector('.btn-register');
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = "<i class='fa fa-spinner fa-spin mr-2'></i>Confirm in MetaMask...";
+        }
+
+        web3.eth.getAccounts(function(error, accounts) {
+            if (error || !accounts || accounts.length === 0) {
+                console.error(error);
+                alert('No active MetaMask account found. Please unlock MetaMask.');
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = "Execute Transfer & Sign Payment";
+                }
+                return;
             }
 
-            console.log(accounts);
-            var account=accounts[0];
-            // console.log(account);
+            var account = accounts[0];
+            var weiAmount = '0';
+            try {
+                weiAmount = web3.toWei(paymentETH || '0', 'ether');
+            } catch (e) {
+                weiAmount = '0';
+            }
 
-            App.contracts.product.deployed().then(function(instance){
-                productInstance=instance;
-                return productInstance.manufacturerSellProduct(web3.fromAscii(productSN),web3.fromAscii(sellerCode), {from:account});
-             }).then(function(result){
-                // console.log(result);
+            App.contracts.product.deployed().then(function(instance) {
+                // Call payable manufacturerSellProduct sending the fake ETH coins
+                return instance.manufacturerSellProduct(
+                    web3.fromAscii(productSN),
+                    web3.fromAscii(sellerCode),
+                    { from: account, value: weiAmount }
+                );
+            }).then(function(result) {
+                console.log('Transfer & Payment successful:', result);
+                alert('Success! Lot transferred to Seller and ' + (paymentETH || '0') + ' ETH fake coin payment verified on-chain.');
                 window.location.reload();
-                document.getElementById('sellerName').innerHTML='';
-                document.getElementById('sellerBrand').innerHTML='';
-
-            }).catch(function(err){
-                console.log(err.message);
+            }).catch(function(err) {
+                console.error('Transaction error:', err.message);
+                alert('Transaction canceled or failed: ' + err.message);
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = "Execute Transfer & Sign Payment";
+                }
             });
         });
     }
 };
 
 $(function() {
-
     $(window).load(function() {
         App.init();
-    })
-})
+    });
+});

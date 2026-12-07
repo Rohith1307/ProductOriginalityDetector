@@ -103,13 +103,13 @@ contract product {
 
     //SELL Product
 
-    function manufacturerSellProduct(bytes32 _productSN, bytes32 _sellerCode) public{
+    function manufacturerSellProduct(bytes32 _productSN, bytes32 _sellerCode) public payable {
         productsWithSeller[_sellerCode].push(_productSN);
         productsForSale[_productSN] = _sellerCode;
 
     }
 
-    function sellerSellProduct(bytes32 _productSN, bytes32 _consumerCode) public{   
+    function sellerSellProduct(bytes32 _productSN, bytes32 _consumerCode) public payable {   
         bytes32 pStatus;
         uint256 i;
         uint256 j=0;

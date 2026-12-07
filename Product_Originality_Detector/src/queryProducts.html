@@ -1,24 +1,25 @@
 <!doctype html>
 <html lang="en">
   <head>
-  	<title>Product Originality Detector</title>
+  	<title>Products For Sale | Product Originality Detector</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
+	<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 	<link rel="stylesheet" href="css/style.css">
-
 	</head>
 	<body>
 		<div class="page-wrapper">
 			<header class="site-header container-fluid px-md-5">
 				<div class="branding-block">
-					<a class="navbar-brand" href="index.html">Product Originality Detector <span>using Blockchain</span></a>
-					<p class="tagline">Get a live snapshot of seller inventory with authenticity status.</p>
+					<a class="site-logo-link" href="index.html">
+						<img src="images/logo.svg" alt="Product Originality Detector" class="site-logo-img">
+					</a>
+					<p class="tagline">Monitor authorized retail inventory, prices, and on-chain availability.</p>
 				</div>
 				<div class="header-metrics">
-					<div class="status-pill status-pill--success">Data synced 30s ago</div>
-					<div class="status-pill">Monitored sellers: 42</div>
+					<div class="status-pill status-pill--success"><i class="fa fa-cubes mr-1"></i> Catalog Synced</div>
+					<div class="status-pill"><i class="fa fa-wallet mr-1"></i> <span id="add">Connected via MetaMask</span></div>
 				</div>
 			</header>
 
@@ -30,117 +31,95 @@
 		      <div class="collapse navbar-collapse" id="ftco-nav">
 		        <ul class="navbar-nav m-auto">
 		        	<li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
-			      	<li class="nav-item"><a href="manufacturer.html" class="nav-link">Manufacturer</a></li>
-		        	<li class="nav-item"><a href="seller.html" class="nav-link">Seller</a></li>
-		          	<li class="nav-item"><a href="consumer.html" class="nav-link">Consumer</a></li>
+		        	<li class="nav-item"><a href="sellProductSeller.html" class="nav-link">Sell Product To Consumer</a></li>
+	            	<li class="nav-item active"><a href="queryProducts.html" class="nav-link">Products For Sale</a></li>
 		        </ul>
 		      </div>
 		    </div>
 		  </nav>
 
 			<main class="main-content">
+				<!-- HERO SECTION -->
 				<section class="hero container-fluid px-md-5">
 					<div class="hero-content">
-						<p class="eyebrow">Seller inventory intelligence</p>
-						<h1>Track every product currently available across your seller network.</h1>
-						<p class="lead">Query by seller code to view product details, pricing, and blockchain status before validating transfers.</p>
+						<p class="eyebrow"><i class="fa fa-shopping-bag mr-1"></i> Retail Catalog Query</p>
+						<h1>Live Inventory of Verifiable Products for Sale.</h1>
+						<p class="lead">Audit stock availability, unit prices, and assigned distributor lots. Automatically displays all registered products with instant filtering.</p>
 						<div class="hero-actions">
-							<a href="addProduct.html" class="btn-theme">Register more products</a>
-							<a href="seller.html" class="btn-theme btn-theme--ghost">Manage sellers</a>
+							<a href="sellProductSeller.html" class="btn-theme"><i class="fa fa-shopping-cart mr-2"></i>Sell to Consumer</a>
+							<a href="index.html" class="btn-theme btn-theme--ghost"><i class="fa fa-home mr-2"></i>Return Home</a>
 						</div>
-						<ul class="hero-metrics">
-							<li><span>1.9k</span>Products live</li>
-							<li><span>87%</span>Premium status</li>
-							<li><span>5</span>Alerts in review</li>
-						</ul>
 					</div>
-					<div class="hero-card">
-						<h3>Seller snapshot</h3>
-						<ul>
-							<li>
-								<strong>Top SKU</strong>
-								<p>See which product is selling fastest.</p>
-							</li>
-							<li>
-								<strong>Stock health</strong>
-								<p>Flags when quantities dip below target.</p>
-							</li>
-							<li>
-								<strong>Verification rate</strong>
-								<p>Monitor authenticity scans per seller.</p>
-							</li>
-						</ul>
+					<div class="hero-visual-card">
+						<img src="images/hero-blockchain.svg" alt="Blockchain Products for Sale" class="hero-visual-img" />
 					</div>
 				</section>
 
-				<section class="feature-grid container-fluid px-md-5">
-					<div class="feature-card">
-						<span class="feature-icon fa fa-id-card"></span>
-						<h3>Add seller</h3>
-						<p>Invite a new partner before granting stock access.</p>
-						<a href="addSeller.html">Onboard now</a>
-					</div>
-					<div class="feature-card">
-						<span class="feature-icon fa fa-random"></span>
-						<h3>Transfer inventory</h3>
-						<p>Send products directly from manufacturer dashboards.</p>
-						<a href="sellProductManufacturer.html">Create transfer</a>
-					</div>
-					<div class="feature-card">
-						<span class="feature-icon fa fa-shopping-bag"></span>
-						<h3>Seller sales</h3>
-						<p>Check what consumers are purchasing.</p>
-						<a href="sellProductSeller.html">View POS</a>
-					</div>
-					<div class="feature-card">
-						<span class="feature-icon fa fa-exclamation-triangle"></span>
-						<h3>Alerts</h3>
-						<p>Audit abnormal price or stock changes.</p>
-						<a href="seller.html">Open alerts</a>
-					</div>
-				</section>
+				<!-- PROMINENT SEARCH & RESULTS ACTION SECTION -->
+				<section class="container-fluid px-md-5">
+					<div class="row g-4">
+						<!-- SEARCH FILTER CARD -->
+						<div class="col-lg-4 mb-4 d-flex flex-column">
+							<div class="glass-panel flex-fill">
+								<h2 class="panel-title"><i class="fa fa-filter text-info mr-2"></i>Filter by Seller</h2>
+								<p class="panel-subtitle">Enter a Seller Code, or leave blank to browse all products in catalog.</p>
+								
+								<form class="mt-3">
+									<div class="mb-3">
+										<label class="form-label-modern" for="sellerCode">Seller Identifier Code</label>
+										<div class="input-icon-wrap">
+											<i class="fa fa-id-badge form-icon"></i>
+											<input type="text" class="form-control" id="sellerCode" placeholder="e.g. SEL-001 (or leave blank)" name="sellerCode">
+										</div>
+									</div>
+									<button type="submit" class="btn btn-warning btn-register w-100 py-3" id="register">
+										<i class="fa fa-search mr-2"></i>Query Catalog
+									</button>
+								</form>
+							</div>
+						</div>
 
-				<section class="form-panel container-fluid px-md-5">
-					<div class="glass-panel">
-						<h2 class="panel-title">Find products by seller</h2>
-						<p class="panel-subtitle">Enter a seller code to pull their current catalog.</p>
-						<div class="form-table">
-							<table>
-								<tr>
-									<td><label for="sellerCode">Seller Code</label></td>
-									<td><input type="text" class="form-control" id="sellerCode" placeholder="Enter Seller Code" name="sellerCode"></td>
-								</tr>
-							</table>
+						<!-- TABLE RESULTS CARD -->
+						<div class="col-lg-8 mb-4 d-flex flex-column">
+							<div class="glass-panel flex-fill">
+								<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+									<div>
+										<h2 class="panel-title"><i class="fa fa-tags text-warning mr-2"></i>Products Available for Sale</h2>
+										<p class="panel-subtitle">Real-time units registered on the blockchain ledger.</p>
+									</div>
+									<span class="status-pill status-pill--success"><i class="fa fa-check-circle mr-1"></i> Live Blockchain Feed</span>
+								</div>
+
+								<div class="table-responsive mt-3">
+									<table class="table">
+										<thead>
+											<tr>
+												<th>Product ID</th>
+												<th>Serial Number</th>
+												<th>Name</th>
+												<th>Brand</th>
+												<th>Price</th>
+												<th>Status</th>
+											</tr>
+										</thead>
+										<tbody id="logdata">
+											<tr>
+												<td colspan="6" class="text-center py-4 text-muted">
+													<i class="fa fa-spinner fa-spin fa-2x mb-2 d-block text-info"></i>
+													Loading catalog inventory from blockchain...
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
 						</div>
-						<div class="form-actions text-center">
-							<button type="submit" class="btn btn-warning btn-register" id="register">Submit</button>
-						</div>
-					</div>
-					<div class="glass-panel">
-						<h2 class="panel-title">Product details</h2>
-						<p class="panel-subtitle">Results stream in as soon as the network responds.</p>
-						<div class="table-responsive">
-							<table class="table">
-								<thead>
-									<tr>
-										<th>Product ID</th>
-										<th>Serial Number</th>
-										<th>Name</th>
-										<th>Brand</th>
-										<th>Price</th>
-										<th>Status</th>
-									</tr>
-								</thead>
-								<tbody id="logdata"></tbody>
-							</table>
-						</div>
-						<p class="text-center">Your address is <b id="add"></b></p>
 					</div>
 				</section>
 			</main>
 
 			<footer class="site-footer">
-				<p> Product Originality Detector — Seller inventory insights.</p>
+				<p>Product Originality Detector — Live Inventory & Verified POS.</p>
 			</footer>
 		</div>
 
@@ -151,5 +130,6 @@
 		<script src="js/web3.min.js"></script>
 		<script src="js/truffle-contract.js"></script>
 		<script src="js/productDataApp.js"></script>
+		<script src="js/starryCanvas.js"></script>
 	</body>
 </html>

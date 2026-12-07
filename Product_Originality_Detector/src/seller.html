@@ -1,24 +1,25 @@
 <!doctype html>
 <html lang="en">
   <head>
-  	<title>Product Originality Detector</title>
+  	<title>Seller Operations | Product Originality Detector</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
+	<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
 	<link rel="stylesheet" href="css/style.css">
-
 	</head>
 	<body>
 		<div class="page-wrapper">
 			<header class="site-header container-fluid px-md-5">
 				<div class="branding-block">
-					<a class="navbar-brand" href="index.html">Product Originality Detector <span>using Blockchain</span></a>
+					<a class="site-logo-link" href="index.html">
+						<img src="images/logo.svg" alt="Product Originality Detector" class="site-logo-img">
+					</a>
 					<p class="tagline">Keep every outbound item verifiable before it reaches consumers.</p>
 				</div>
 				<div class="header-metrics">
-					<div class="status-pill status-pill--success">Orders syncing</div>
-					<div class="status-pill">Pending verifications: 6</div>
+					<div class="status-pill status-pill--success"><i class="fa fa-shopping-bag mr-1"></i> POS Portal Active</div>
+					<div class="status-pill"><i class="fa fa-shield mr-1"></i> Authentic Stock</div>
 				</div>
 			</header>
 
@@ -53,25 +54,8 @@
 							<li><span>47</span>Alerts resolved</li>
 						</ul>
 					</div>
-					<div class="hero-card">
-						<h3>Fulfilment radar</h3>
-						<ul>
-							<li>
-								<strong>Incoming stock</strong>
-								<div class="progress-bar"><span style="width: 62%"></span></div>
-								<p>Batches awaiting quality scan before shelving.</p>
-							</li>
-							<li>
-								<strong>Consumer dispatch</strong>
-								<div class="progress-bar"><span style="width: 88%"></span></div>
-								<p>Orders packed with blockchain receipts attached.</p>
-							</li>
-							<li>
-								<strong>Issue resolution</strong>
-								<div class="progress-bar"><span style="width: 54%"></span></div>
-								<p>Customer flags under investigation.</p>
-							</li>
-						</ul>
+					<div class="hero-visual-card">
+						<img src="images/hero-blockchain.svg" alt="Blockchain Seller Operations" class="hero-visual-img" />
 					</div>
 				</section>
 
@@ -138,6 +122,7 @@
 		<script src="js/main.js"></script>
 		<script src="js/web3.min.js"></script>
 		<script src="js/truffle-contract.js"></script>
+		<script src="js/starryCanvas.js"></script>
 		<script src="js/sellerDataApp.js"></script>
 	</body>
 </html>
