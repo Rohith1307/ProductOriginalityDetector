@@ -17,7 +17,7 @@ Blockchain-based supply-chain authenticity and counterfeit detection DApp built 
 ## Tech Stack
 
 - **Smart Contract**: Solidity `^0.8.12` (`contracts/product.sol`)
-- **Ethereum Tooling**: Truffle, Ganache (`127.0.0.1:7545`, Network ID `5777`), `@truffle/hdwallet-provider`
+- **Ethereum Tooling**: Truffle, Ganache (`127.0.0.1:7545`, Network ID `5777`), Sepolia Testnet (`0x5B8104857a944F7a5d531eD08D579C9965E16C65`, Network ID `11155111`), `@truffle/hdwallet-provider`
 - **Frontend**: HTML5, CSS3, Bootstrap 4, jQuery, `Product Sans` / `Google Sans`, `starryCanvas.js`
 - **Web3 & QR**: MetaMask, `web3.min.js`, `truffle-contract.js`, `html5-qrcode`, `lite-server`
 
@@ -55,6 +55,14 @@ Blockchain-based supply-chain authenticity and counterfeit detection DApp built 
 
 - `npm run dev` — Starts `lite-server` serving `./src` and `./build/contracts` at `http://localhost:3000`.
 - `npm run build` — Copies `build/contracts/product.json` to `src/product.json` and ensures `"payable": true` is enabled on payable ABI functions.
+
+---
+
+## Live Sepolia Deployment
+
+- Deployed on **Sepolia Testnet** (`network_id: 11155111`) at `0x5B8104857a944F7a5d531eD08D579C9965E16C65`.
+- Live deployments (Netlify/Vercel) automatically prompt MetaMask to switch to Sepolia and fall back to a public Sepolia RPC (`https://ethereum-sepolia-rpc.publicnode.com`) when MetaMask is not installed, so visitors do not need Ganache.
+- To re-deploy to Sepolia, set `SEPOLIA_QUICKNODE_KEY` and `PRIVATE_KEY` in `.env` and run `npx truffle migrate --network sepolia --reset && npm run build`.
 
 ---
 

@@ -192,10 +192,22 @@ If you restarted Ganache Quickstart from scratch, also clear MetaMask's cached n
 
 ---
 
-## Deployment Notes (Netlify / Vercel & Public Testnets)
+## Deployment Notes (Live Sepolia Testnet, Netlify & Vercel)
 
+- **Live Sepolia Deployment**: `contracts/product.sol` is deployed on the **Ethereum Sepolia Testnet** (Network ID `11155111`) at:
+  - **Contract Address**: `0x5B8104857a944F7a5d531eD08D579C9965E16C65`
+  - **Automatic Network Switching & Read-Only Fallback**:
+    - When running on `localhost` / `127.0.0.1`, the frontend connects to local **Ganache** (`http://localhost:7545`).
+    - When hosted live on **Netlify** or **Vercel**, the frontend prompts MetaMask to switch to **Sepolia (`0xaa36a7`)**, and falls back to a public Sepolia RPC (`https://ethereum-sepolia-rpc.publicnode.com`) when MetaMask is not installed so visitors can still browse sellers and products without Ganache.
+- **Re-deploying to Sepolia**:
+  1. Create a `.env` file (ignored by `.gitignore`) with `SEPOLIA_QUICKNODE_KEY` (or `SEPOLIA_RPC_URL`) and `PRIVATE_KEY`.
+  2. Run:
+     ```bash
+     cd Product_Originality_Detector
+     npx truffle migrate --network sepolia --reset
+     npm run build
+     ```
 - **Static Hosting**: `netlify.toml` is preconfigured with `publish = "src"` and `command = "npm run build"` inside `Product_Originality_Detector`. On Vercel, set **Root Directory** to `Product_Originality_Detector`, **Build Command** to `npm run build`, and **Output Directory** to `src`.
-- **Important Blockchain Limitation on Localhost**: Deploying only the frontend while the contract is migrated to local Ganache (`127.0.0.1:7545`) means only browsers connected to your local Ganache instance can read/write transactions. For multi-user public internet access without users running Ganache, deploy `contracts/product.sol` to a public Ethereum testnet (e.g., **Sepolia**) using `@truffle/hdwallet-provider` in `truffle-config.js` and rebuild `src/product.json`.
 
 ---
 
