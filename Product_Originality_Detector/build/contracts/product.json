@@ -21626,6 +21626,12 @@
       "address": "0xA11C38180648024332776f84E4627aab33EBCB2e",
       "transactionHash": "0x574fa7e6a2fd67263d1995e930fa39b6cc0b8194ac8fec6a8612af8e35a88319"
     },
+    "11155111": {
+      "events": {},
+      "links": {},
+      "address": "0x5B8104857a944F7a5d531eD08D579C9965E16C65",
+      "transactionHash": "0xd031c10397d21e215e01641510e25da6788d004521a8932047727c6077a23549"
+    },
     "1668855156922": {
       "events": {},
       "links": {},
@@ -21634,7 +21640,7 @@
     }
   },
   "schemaVersion": "3.4.16",
-  "updatedAt": "2026-12-07T17:44:23.473Z",
+  "updatedAt": "2026-12-08T07:23:03.039Z",
   "networkType": "ethereum",
   "devdoc": {
     "kind": "dev",

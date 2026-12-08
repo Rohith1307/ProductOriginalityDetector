@@ -6,16 +6,32 @@ App = {
         return await App.initWeb3();
     },
 
-    initWeb3: function() {
+    initWeb3: async function() {
+        var isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        var fallbackRpc = isLocal ? 'http://localhost:7545' : 'https://ethereum-sepolia-rpc.publicnode.com';
+
         if(window.ethereum) {
             App.web3Provider = window.ethereum;
-            window.ethereum.request({method:'eth_requestAccounts'}).catch(function(error){
-                console.error('MetaMask account access denied:', error);
-            });
+            try {
+                await window.ethereum.request({ method: 'eth_requestAccounts' });
+                if (!isLocal) {
+                    try {
+                        await window.ethereum.request({
+                            method: 'wallet_switchEthereumChain',
+                            params: [{ chainId: '0xaa36a7' }]
+                        });
+                    } catch (switchErr) {
+                        console.warn('Could not switch to Sepolia:', switchErr.message);
+                    }
+                }
+            } catch (error) {
+                console.warn('Using read-only fallback provider:', error);
+                App.web3Provider = new Web3.providers.HttpProvider(fallbackRpc);
+            }
         } else if(window.web3) {
             App.web3Provider = window.web3.currentProvider;
         } else {
-            App.web3Provider = new Web3.providers.HttpProvider('http://localhost:7545');
+            App.web3Provider = new Web3.providers.HttpProvider(fallbackRpc);
         }
 
         web3 = new Web3(App.web3Provider);

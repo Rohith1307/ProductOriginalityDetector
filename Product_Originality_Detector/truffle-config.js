@@ -18,7 +18,28 @@
  *
  */
 
+const fs = require('fs');
+const path = require('path');
 const HDWalletProvider = require('@truffle/hdwallet-provider');
+
+function loadEnv(filePath) {
+  if (!fs.existsSync(filePath)) return;
+  const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx === -1) continue;
+    const key = trimmed.slice(0, eqIdx).trim();
+    const val = trimmed.slice(eqIdx + 1).trim().replace(/^['"]|['"]$/g, '');
+    if (key && !process.env[key]) {
+      process.env[key] = val;
+    }
+  }
+}
+
+loadEnv(path.join(__dirname, '.env'));
+loadEnv(path.join(__dirname, '..', '.env'));
 
 // const fs = require('fs');
 // const mnemonic = fs.readFileSync(".secret").toString().trim();
@@ -45,6 +66,22 @@ module.exports = {
     host: "127.0.0.1",     // Localhost (default: none)
     port: 7545,            // Standard Ethereum port (default: none)
     network_id: "*",       // Any network (default: none)
+    },
+    sepolia: {
+      provider: () => {
+        const rpcUrl = process.env.SEPOLIA_RPC_URL || process.env.SEPOLIA_QUICKNODE_KEY;
+        const walletKey = process.env.PRIVATE_KEY || process.env.MNEMONIC;
+        if (!rpcUrl || !walletKey) {
+          throw new Error('Missing SEPOLIA_RPC_URL/SEPOLIA_QUICKNODE_KEY or PRIVATE_KEY/MNEMONIC in .env');
+        }
+        return new HDWalletProvider(walletKey, rpcUrl);
+      },
+      network_id: 11155111,
+      gas: 16000000,
+      gasPrice: 500000000,
+      confirmations: 2,
+      timeoutBlocks: 200,
+      skipDryRun: true
     }
     // Another network with more advanced options...
     // advanced: {
